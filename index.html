@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Servicio PHP</title>
+</head>
+<body>
+
+<h2>Ejemplo Servicio PHP</h2>
+
+<button onclick="obtenerNombre()">Obtener nombre</button>
+
+<script>
+function obtenerNombre() {
+    fetch("php/servicio.php")
+        .then(response => response.json())
+        .then(data => {
+            alert("Nombre recibido: " + data.nombre);
+        })
+        .catch(() => {
+            alert("Error al conectar con el servicio");
+        });
+}
+</script>
+
+</body>
+</html>
